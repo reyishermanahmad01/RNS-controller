@@ -92,7 +92,9 @@ function rnsApkBundlePlugin(): Plugin {
 }
 
 export default defineConfig(() => {
+  const base = process.env.GITHUB_PAGES === 'true' ? '/RNS-controller/' : '/';
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -101,30 +103,30 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
-          id: '/',
+          id: base,
           name: 'RNS RGB Controller',
           short_name: 'RNS RGB',
           description: 'Kontroler lampu stoplamp RGB motor berbasis Wemos D1 Mini ESP8266 dengan simulator LED real-time.',
           theme_color: '#090C12',
           background_color: '#090C12',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${base}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${base}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
