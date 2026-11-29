@@ -35,7 +35,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#090C12] text-slate-100 flex items-center justify-center p-4">
+    <div className="rns-login min-h-screen bg-[#090C12] text-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-sm rounded-3xl bg-[#111622] border border-white/[0.08] p-6 space-y-6 shadow-2xl">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center space-y-2">
