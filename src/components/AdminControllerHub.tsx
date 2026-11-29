@@ -60,7 +60,7 @@ const FAMILY_META: Record<
   { label: string; badge: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   esp8266: { label: 'ESP8266 / ESP32', badge: 'Wi-Fi', icon: Cpu },
-  bluetooth: { label: 'Bluetooth BLE / HC-05', badge: 'BT', icon: Bluetooth },
+  bluetooth: { label: 'Bluetooth', badge: 'BT', icon: Bluetooth },
   dmx: { label: 'Legacy Controller', badge: 'LEGACY', icon: SlidersHorizontal },
   car: { label: 'Perangkat Mobil', badge: 'DEVICE', icon: Car },
   wled: { label: 'WLED / Pixel HTTP', badge: 'WLED', icon: Globe },
@@ -74,7 +74,7 @@ const PROTOCOL_OPTIONS: { id: ControllerProtocol; label: string }[] = [
 ];
 
 const BLE_FORMATS: { id: BlePacketFormat; label: string; desc: string }[] = [
-  { id: 'rns-json', label: 'RNS JSON', desc: 'ESP32 / HM-10 / HC-05 / JDY UART' },
+  { id: 'rns-json', label: 'RNS JSON', desc: 'BLE UART / ESP32 BLE dengan format perintah RNS' },
   { id: 'elk-bledom', label: 'ELK-BLEDOM', desc: 'LED Strip / LotusLantern BLE' },
   { id: 'triones', label: 'Triones', desc: 'HappyLighting / MagicHome BLE' },
   { id: 'dmx-ble', label: 'BLE 4-Kabel', desc: 'Format BLE 4-kabel lama (kompatibilitas tergantung modul)' },
@@ -467,7 +467,7 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
             </div>
           )}
 
-          {/* BLUETOOTH BLE / HC-05 / LED STRIP MULTI-CONCURRENT CONSOLE */}
+          {/* BLUETOOTH BLE MULTI-CONCURRENT CONSOLE */}
           {isBleProfile && (
             <div className="space-y-3 rounded-xl bg-[#0B0F17] border border-white/[0.06] p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -664,7 +664,7 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
               )}
 
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Tips: Untuk Bluetooth BLE langsung dari HP tanpa kabel, buka aplikasi di <strong>Google Chrome Android (HTTPS)</strong>. Untuk modul <strong>HC-05 / HM-10</strong> yang disambung ke RX/TX ESP8266 (9600 baud), firmware `.ino` RNS sudah otomatis menerima perintah JSON-nya.
+                Tips: Koneksi BLE langsung memerlukan Chrome Android (HTTPS) atau aplikasi APK dengan dukungan BLE native. Modul Bluetooth Classic seperti HC-05 memerlukan bridge serial/native yang sesuai; HM-10 dan modul BLE memakai GATT. Format perintah dan layanan setiap modul harus cocok dengan firmware, jadi tidak semua modul otomatis kompatibel.
               </p>
             </div>
           )}
