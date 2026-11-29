@@ -2655,6 +2655,24 @@ export default function App() {
     ? normalizedActiveTab
     : visibleNavItems[0]?.id || 'home';
 
+  const activePageItem = visibleNavItems.find((item) => item.id === effectiveTab);
+  const ActivePageIcon = activePageItem?.icon || Home;
+  const PAGE_SUBTITLES: Record<NavTab, string> = {
+    home: 'Ringkasan sistem, status perangkat, dan akses cepat seluruh kontrol',
+    rgb: 'Pilih animasi RGB, atur warna, kecepatan, dan kecerahan lampu',
+    belang: 'Atur kombinasi animasi sisi kiri dan kanan secara terpisah',
+    matrix: 'Kelola tampilan LED matrix, ekspresi, teks, dan efek visual',
+    white: 'Kontrol mode putih penuh dan preset pencahayaan',
+    sinyal: 'Kontrol sein, rem, mundur, dan pola sinyal kendaraan',
+    music: 'Atur efek lampu yang merespons suara dan musik',
+    schedule: 'Jadwal otomatis, timer, keamanan, dan penguncian modul',
+    connect: 'Kelola koneksi perangkat dan sinkronisasi kontrol',
+    led: 'Konfigurasi jumlah LED, chipset, dan susunan panel',
+    admin: 'Pusat pengaturan sistem, modul, protokol, dan kustomisasi',
+    mode: 'Kontrol animasi RGB',
+    special: 'Kontrol sinyal kendaraan',
+  };
+
   const allPresets = useMemo<RnsPreset[]>(() => {
     const userSaved = state.savedPresets || [];
     const otaBuiltIn = state.customization.builtInPresets || [];
@@ -3068,14 +3086,33 @@ export default function App() {
         {/* Quick Controls moved to the very top with compact smaller font */}
         {quickPlacement === 'top' && quickControlsElement}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left Column (Desktop) / Top Focal Anchor (Mobile) */}
-          <div className="lg:col-span-6 lg:sticky lg:top-20 space-y-3.5">
-            {leftOrder.map((blk) => leftBlocks[blk])}
+        <section className="rns-page-heading" aria-label={`Halaman ${activePageItem?.label || 'RNS'}`}>
+          <div className="rns-page-heading-top">
+            <span>RNS CYBER AUTOMOTIVE</span>
+            <span className="rns-page-live"><i /> CONTROL SYSTEM</span>
           </div>
+          <div className="rns-page-heading-main">
+            <div className="rns-page-icon"><ActivePageIcon className="w-6 h-6" /></div>
+            <div className="min-w-0 flex-1">
+              <p className="rns-page-overline">{role === 'admin' ? 'ADMIN WORKSPACE' : 'DRIVER WORKSPACE'}</p>
+              <h1>{activePageItem?.label || 'RNS Controller'}</h1>
+              <p className="rns-page-description">{PAGE_SUBTITLES[effectiveTab]}</p>
+            </div>
+            <div className={`rns-page-power ${state.powerOn !== false ? 'is-on' : 'is-off'}`}>
+              <span className="rns-page-power-dot" />
+              {state.powerOn !== false ? 'SYSTEM ON' : 'SYSTEM OFF'}
+            </div>
+          </div>
+        </section>
 
-          {/* Right Column: Controls */}
-          <div className="lg:col-span-6 space-y-3.5">
+        <div className={`grid grid-cols-1 ${effectiveTab === 'home' ? 'lg:grid-cols-12' : ''} gap-5 items-start`}>
+          {effectiveTab === 'home' && (
+            <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-3.5">
+              {leftOrder.map((blk) => leftBlocks[blk])}
+            </div>
+          )}
+
+          <div className={`${effectiveTab === 'home' ? 'lg:col-span-6' : 'w-full max-w-5xl mx-auto'} space-y-3.5`}>
             {mobileSecondaryNavItems.length > 0 && (
               <nav
                 aria-label="Menu lanjutan mobile"
