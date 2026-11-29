@@ -217,6 +217,57 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      {/* Visual utama RNS: siluet belakang mobil dan lampu neon */}
+      <section
+        aria-label="Visual RNS Automotive Lighting"
+        className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#080D17] px-4 pt-3 pb-2"
+        style={{ backgroundImage: 'radial-gradient(ellipse at 50% 75%, rgba(8,145,178,0.16), transparent 62%)' }}
+      >
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          <div>
+            <div className="text-[10px] font-semibold tracking-[0.24em] text-cyan-300">RNS AUTOMOTIVE</div>
+            <div className="mt-0.5 text-xs font-semibold text-slate-100">REAR LIGHT CONTROL</div>
+          </div>
+          <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 text-[9px] font-semibold tracking-wider text-cyan-200">
+            NEON SERIES
+          </span>
+        </div>
+        <svg viewBox="0 0 640 220" role="img" aria-label="Siluet bagian belakang mobil dengan lampu LED biru neon dan aksen merah" className="relative z-10 mt-1 h-auto w-full">
+          <defs>
+            <linearGradient id="rns-car-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#26364B" stopOpacity="0.92" />
+              <stop offset="1" stopColor="#080D17" stopOpacity="0.98" />
+            </linearGradient>
+            <linearGradient id="rns-lamp-blue" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#0E7490" />
+              <stop offset="0.48" stopColor="#67E8F9" />
+              <stop offset="1" stopColor="#0891B2" />
+            </linearGradient>
+            <filter id="rns-neon-glow" x="-50%" y="-100%" width="200%" height="300%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <path d="M116 160 L135 105 Q143 83 180 73 L238 48 Q320 26 402 48 L460 73 Q497 83 505 105 L524 160 Q527 174 511 180 L129 180 Q113 174 116 160Z" fill="url(#rns-car-body)" stroke="#3B526B" strokeWidth="2" />
+          <path d="M206 72 Q320 39 434 72 L464 104 L176 104Z" fill="#0B1727" stroke="#29445D" strokeWidth="2" />
+          <path d="M320 48 L320 103" stroke="#29445D" strokeWidth="2" />
+          <path d="M145 119 Q190 106 255 119 L270 143 Q207 137 145 151Z" fill="#07111D" stroke="#164E63" strokeWidth="2" />
+          <path d="M495 119 Q450 106 385 119 L370 143 Q433 137 495 151Z" fill="#07111D" stroke="#164E63" strokeWidth="2" />
+          <path d="M151 126 Q197 115 251 127 L260 139 Q205 133 151 146Z" fill="none" stroke="url(#rns-lamp-blue)" strokeWidth="7" strokeLinecap="round" filter="url(#rns-neon-glow)" />
+          <path d="M489 126 Q443 115 389 127 L380 139 Q435 133 489 146Z" fill="none" stroke="url(#rns-lamp-blue)" strokeWidth="7" strokeLinecap="round" filter="url(#rns-neon-glow)" />
+          <path d="M153 132 Q195 124 245 132" fill="none" stroke="#F87171" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M487 132 Q445 124 395 132" fill="none" stroke="#F87171" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M286 151 L354 151 L365 165 L275 165Z" fill="#111C2A" stroke="#38536C" strokeWidth="1.5" />
+          <text x="320" y="161" textAnchor="middle" fill="#67E8F9" fontSize="10" fontWeight="700" letterSpacing="3">RNS</text>
+          <path d="M130 188 Q320 205 510 188" fill="none" stroke="#0891B2" strokeOpacity="0.55" strokeWidth="2" />
+        </svg>
+        <div className="relative z-10 flex items-center justify-center gap-2 pb-1 text-[9px] tracking-[0.18em] text-slate-500">
+          <span className="h-px w-7 bg-cyan-500/40" />
+          SMART LED • RGB • CUSTOM ANIMATION
+          <span className="h-px w-7 bg-cyan-500/40" />
+        </div>
+      </section>
+
       {/* 2. Informasi Perangkat & Ringkasan Mode Aktif */}
       <section
         aria-label="Informasi Perangkat dan Mode Aktif"
