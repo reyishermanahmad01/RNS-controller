@@ -194,3 +194,48 @@ input[type="range"].rns-slider::-moz-range-thumb {
   .rns-theme-root section { border-radius: 18px !important; }
   .rns-theme-root button { min-height: 42px; }
 }
+
+/* CYBER AUTOMOTIVE V2 — consistent panels across every feature screen */
+.rns-theme-root [class*="rounded-2xl"][class*="border"]:not(button) {
+  border-color: rgba(77, 190, 255, .20) !important;
+  box-shadow: inset 0 1px 0 rgba(220, 245, 255, .035), 0 10px 26px rgba(0, 0, 0, .18);
+}
+.rns-theme-root div[class*="rounded-xl"][class*="border"]:not(button),
+.rns-theme-root article[class*="rounded-xl"][class*="border"] {
+  border-color: rgba(75, 175, 235, .17) !important;
+  background-image: linear-gradient(145deg, rgba(18, 31, 49, .55), rgba(7, 13, 23, .48));
+}
+.rns-theme-root [class*="bg-[#171F2E]"],
+.rns-theme-root [class*="bg-[#171f2e]"] {
+  background-color: rgba(19, 31, 48, .92) !important;
+}
+.rns-theme-root button[class*="border"]:not([class*="bg-cyan-500"]):not([class*="bg-amber-500"]):not([class*="bg-red-500"]) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+.rns-theme-root button[class*="bg-cyan-500/"],
+.rns-theme-root button[class*="bg-blue-500/"],
+.rns-theme-root button[class*="bg-violet-500/"] {
+  border-color: rgba(66, 232, 255, .38) !important;
+}
+.rns-theme-root [role="tablist"] button[aria-selected="true"],
+.rns-theme-root button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px rgba(66,232,255,.28), 0 0 18px rgba(43,177,255,.13);
+}
+.rns-theme-root :focus-visible {
+  outline: 2px solid rgba(66, 232, 255, .8);
+  outline-offset: 2px;
+}
+.rns-theme-root input[type="color"] {
+  background: transparent;
+  border: 0;
+  padding: 2px;
+}
+.rns-theme-root img {
+  border-color: rgba(89, 190, 255, .2);
+}
+@media (max-width: 640px) {
+  .rns-theme-root [class*="rounded-2xl"][class*="border"]:not(button) {
+    box-shadow: inset 0 1px 0 rgba(220,245,255,.025), 0 7px 18px rgba(0,0,0,.16);
+  }
+}
+
