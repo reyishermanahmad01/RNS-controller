@@ -295,7 +295,7 @@ const DEFAULT_STATE: ControllerState = {
       },
       {
         id: 'led-dmx-clariss',
-        name: 'LED LAMP → LED DMX · 4-Kabel BLE',
+        name: 'Bluetooth BLE · 4-Kabel',
         family: 'bluetooth',
         protocol: 'ble',
         ipAddress: 'BLE',
@@ -311,17 +311,6 @@ const DEFAULT_STATE: ControllerState = {
         ipAddress: 'BLE',
         port: 0,
         bleFormat: 'rns-json',
-      },
-      {
-        id: 'dmx-artnet',
-        name: 'DMX512 / Art-Net Bridge (All Series)',
-        family: 'dmx',
-        protocol: 'artnet-ws',
-        ipAddress: '192.168.4.10',
-        port: 6454,
-        dmxUniverse: 0,
-        dmxStartChannel: 1,
-        dmxChannelMode: '8CH',
       },
       {
         id: 'car-module',
@@ -397,13 +386,7 @@ function ensureDefaultProfiles(
   profiles?: MultiControllerProfile[]
 ): MultiControllerProfile[] {
   const list = profiles?.length ? [...profiles] : [...DEFAULT_STATE.adminControllers.profiles];
-  const ledDmxDefault = DEFAULT_STATE.adminControllers.profiles.find(
-    (p) => p.id === 'led-dmx-clariss'
-  );
   const btDefault = DEFAULT_STATE.adminControllers.profiles.find((p) => p.id === 'bt-ble');
-  if (ledDmxDefault && !list.some((p) => p.id === 'led-dmx-clariss')) {
-    list.splice(Math.min(1, list.length), 0, ledDmxDefault);
-  }
   if (btDefault && !list.some((p) => p.id === 'bt-ble')) {
     list.splice(Math.min(2, list.length), 0, btDefault);
   }
