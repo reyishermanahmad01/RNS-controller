@@ -2948,8 +2948,10 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveTab(item.id)}
                     style={active ? { color: accentHex, borderColor: accentHex } : undefined}
-                    className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
-                      active ? 'font-semibold' : 'text-slate-400 border-transparent hover:text-slate-100'
+                    className={`whitespace-nowrap shrink-0 transition-colors border ${
+                      active
+                        ? 'font-semibold bg-cyan-400/10 border-cyan-300/35 text-cyan-200 shadow-[0_0_18px_rgba(49,185,255,.10)]'
+                        : 'text-slate-400 border-transparent hover:text-slate-100'
                     }`}
                   >
                     {item.label}
@@ -3539,7 +3541,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 style={active ? { color: accentHex } : undefined}
                 className={`flex flex-col items-center justify-center min-h-[44px] py-1 transition-colors ${
-                  active ? '' : 'text-slate-400 hover:text-slate-200'
+                  active ? 'rns-nav-active' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Icon className="w-5 h-5" />
