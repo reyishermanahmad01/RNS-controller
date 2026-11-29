@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Bluetooth, BluetoothConnected, CarFront, ChevronRight, Clock, Cpu,
+  Bluetooth, BluetoothConnected, ChevronRight, Clock, Cpu,
   Grid3X3, Layers, Palette, Radio, ScanBarcode, Settings2, Shield,
   Sparkles, Sun, Wifi, Zap,
 } from 'lucide-react';
