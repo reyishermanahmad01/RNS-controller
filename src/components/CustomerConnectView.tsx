@@ -76,10 +76,10 @@ export const CustomerConnectView: React.FC<CustomerConnectViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="font-display text-base font-semibold text-slate-100 tracking-tight">
-            Koneksi Modul LED DMX &amp; Wi-Fi
+            Pilih Jenis Koneksi
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Sambungkan MODUL DMX Versi Terbaru (4-Kabel BLE), RNS Wi-Fi, atur LED &amp; Password.
+            Pilih Wi-Fi atau Bluetooth untuk menghubungkan modul lampu. LED Car 02 dikendalikan melalui koneksi yang kompatibel.
           </p>
         </div>
 
@@ -166,125 +166,7 @@ export const CustomerConnectView: React.FC<CustomerConnectViewProps> = ({
         </div>
       </div>
 
-      {/* KARTU UNGGULAN: MODUL DMX VERSI TERBARU (LED LAMP -> LED DMX · 4 KABEL DATA) */}
-      <section className="rounded-2xl bg-[#111622] border border-cyan-400/35 p-4 space-y-3.5">
-        <div className="flex flex-col sm:flex-row gap-3.5 items-start">
-          <img
-            src="/assets/aistudio/Screenshot_2026-11-22-21-47-08-129_com.ss.android.ugc.trill_6503eb1d.jpg"
-            alt="Modul DMX 4 Data Kabel Clariss Audioworks LED LAMP ke LED DMX"
-            className="w-full sm:w-28 h-36 sm:h-36 object-cover rounded-xl border border-white/10 shrink-0 bg-[#0B0F17]"
-          />
-          <div className="flex-1 min-w-0 space-y-2">
-            <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-cyan-400 shrink-0" />
-              <h3 className="text-sm font-semibold text-slate-100">
-                MODUL DMX Versi Terbaru (LED LAMP → LED DMX)
-              </h3>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Mendukung 4 kabel data (<span className="font-mono text-cyan-300">DA1 · DA2 · GND · 5V</span>), Input <span className="font-mono text-slate-200">12V–24V</span> / Output <span className="font-mono text-slate-200">5V</span>. Fitur bawaan: Mode++, Welcome Light, Bisa Password, Bisa Belang, Sein Dinamis, Rem, Mundur &amp; Hazard.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={onOpenBarcodeScanner}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 min-h-[42px] transition-colors"
-              >
-                <ScanBarcode className="w-4 h-4" />
-                <span>Scan Barcode / QR Modul</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onScanBle('all', 'dmx-ble')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#171F2E] border border-cyan-400/45 text-cyan-200 text-xs font-semibold hover:text-white min-h-[42px] transition-colors"
-              >
-                <Bluetooth className="w-4 h-4 text-cyan-400" />
-                <span>Hubungkan LED DMX (BLE)</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOpenComboEditor}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#171F2E] border border-white/[0.08] text-xs font-medium text-slate-200 hover:text-white min-h-[42px]"
-              >
-                <Layers className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Atur Belang</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {(state.scannedModules?.length ?? 0) > 0 && (
-          <div className="pt-2.5 border-t border-white/[0.06] space-y-1.5">
-            <div className="text-[11px] font-medium text-slate-400">
-              Modul Hasil Scan Barcode Tersimpan:
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {(state.scannedModules || []).slice(0, 4).map((rec) => (
-                <button
-                  key={rec.id}
-                  type="button"
-                  onClick={() => onReconnectScannedModule(rec)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0B0F17] border border-cyan-400/35 text-[11px] font-medium text-cyan-200 hover:border-cyan-400"
-                >
-                  <ScanBarcode className="w-3 h-3 text-cyan-400" />
-                  <span className="truncate max-w-[160px]">{rec.moduleName}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Quick Test Sinyal Bawaan Modul DMX */}
-        <div className="pt-2.5 border-t border-white/[0.06] space-y-2">
-          <div className="text-[11px] font-medium text-slate-400">
-            Uji Sinyal Langsung ke Modul LED DMX:
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button
-              type="button"
-              onClick={onCycleSein}
-              className={`py-2 px-2 rounded-xl text-xs font-semibold border min-h-[38px] ${
-                state.sein !== 'off'
-                  ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
-                  : 'bg-[#0B0F17] border-white/[0.07] text-slate-300'
-              }`}
-            >
-              Sein: {state.sein.toUpperCase()}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleBrake}
-              className={`py-2 px-2 rounded-xl text-xs font-semibold border min-h-[38px] ${
-                state.brakeActive
-                  ? 'bg-red-500/20 border-red-400/50 text-red-200'
-                  : 'bg-[#0B0F17] border-white/[0.07] text-slate-300'
-              }`}
-            >
-              Rem: {state.brakeActive ? 'ON' : 'Siap'}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleReverse}
-              className={`py-2 px-2 rounded-xl text-xs font-semibold border min-h-[38px] ${
-                state.reverseActive
-                  ? 'bg-slate-100 text-slate-950 border-white'
-                  : 'bg-[#0B0F17] border-white/[0.07] text-slate-300'
-              }`}
-            >
-              Mundur: {state.reverseActive ? 'ON' : 'Siap'}
-            </button>
-            <button
-              type="button"
-              onClick={onTriggerWelcome}
-              className="py-2 px-2 rounded-xl text-xs font-semibold border bg-[#0B0F17] border-white/[0.07] text-cyan-300 hover:border-cyan-400/50 min-h-[38px]"
-            >
-              Putar Welcome
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* KARTU 2: SAMBUNGAN MULTI-BLUETOOTH */}
+      {/* KONEKSI BLUETOOTH: BLE dan modul kompatibel */}
       <section className="rounded-2xl bg-[#111622] border border-white/[0.08] p-4 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -399,12 +281,12 @@ export const CustomerConnectView: React.FC<CustomerConnectViewProps> = ({
                   </div>
                 </div>
 
-                {/* Format Paket BLE (LED DMX / RNS JSON / ELK / Triones) */}
+                {/* Format komunikasi modul BLE yang tersedia */}
                 <div className="flex flex-wrap items-center gap-1 pt-1.5 border-t border-white/[0.06]">
                   <span className="text-[10px] text-slate-400 mr-1">Format Modul:</span>
                   {(
                     [
-                      { id: 'dmx-ble', label: 'LED DMX (4-Kabel)' },
+                      { id: 'dmx-ble', label: 'BLE 4-Kabel' },
                       { id: 'rns-json', label: 'RNS Matrix' },
                       { id: 'elk-bledom', label: 'LEDLamp BLE' },
                       { id: 'triones', label: 'Triones' },
@@ -461,12 +343,12 @@ export const CustomerConnectView: React.FC<CustomerConnectViewProps> = ({
 
         <ol className="text-[11px] text-slate-400 space-y-1 list-decimal list-inside pt-1 border-t border-white/[0.06]">
           <li>Pastikan Bluetooth &amp; Lokasi (GPS) HP dalam keadaan aktif.</li>
-          <li>Tekan <strong className="text-slate-200">Hubungkan LED DMX (Bluetooth)</strong> atau <strong className="text-slate-200">Tambah BT Belakang</strong>.</li>
+          <li>Tekan <strong className="text-slate-200">Tambah BT Belakang</strong> untuk mencari modul Bluetooth.</li>
           <li>Tekan <strong className="text-slate-200">Tambah BT Depan</strong> untuk menyambungkan modul lampu depan bersamaan.</li>
         </ol>
       </section>
 
-      {/* KARTU 3: SAMBUNGAN WI-FI */}
+      {{/* KONEKSI WI-FI: protokol dan pengaturan lama dipertahankan */}}
       <section className="rounded-2xl bg-[#111622] border border-white/[0.08] p-4 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
