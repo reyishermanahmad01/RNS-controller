@@ -165,3 +165,87 @@ input[type="range"].rns-slider::-moz-range-thumb {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* RNS V2 — shared component skin applied across every controller screen */
+.rns-theme-root main {
+  color: #eef6ff;
+}
+.rns-theme-root main > .grid,
+.rns-theme-root main > section,
+.rns-theme-root main > div {
+  min-width: 0;
+}
+.rns-theme-root main section,
+.rns-theme-root main article,
+.rns-theme-root [role="dialog"] > div {
+  border-color: rgba(92, 202, 242, .22);
+}
+.rns-theme-root main .rounded-2xl,
+.rns-theme-root main .rounded-3xl,
+.rns-theme-root main .rounded-xl,
+.rns-theme-root [role="dialog"] .rounded-xl,
+.rns-theme-root [role="dialog"] .rounded-2xl,
+.rns-theme-root [role="dialog"] .rounded-3xl {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.rns-theme-root main .bg-\[\#111622\],
+.rns-theme-root main .bg-\[\#171F2E\],
+.rns-theme-root main .bg-\[\#0B0F17\],
+.rns-theme-root main .bg-\[\#101827\] {
+  background-image: linear-gradient(145deg, rgba(25, 44, 66, .72), rgba(7, 15, 29, .94));
+}
+.rns-theme-root main button:not([aria-label="Navigasi bawah"] button) {
+  border-radius: .9rem;
+}
+.rns-theme-root main button:focus-visible,
+.rns-theme-root main input:focus-visible,
+.rns-theme-root main select:focus-visible,
+.rns-theme-root main textarea:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, .82);
+  outline-offset: 2px;
+}
+.rns-theme-root main input[type="range"] {
+  accent-color: #22d3ee;
+}
+.rns-theme-root main input[type="checkbox"],
+.rns-theme-root main input[type="radio"] {
+  accent-color: #22d3ee;
+}
+.rns-theme-root main h1,
+.rns-theme-root main h2,
+.rns-theme-root main h3 {
+  color: #f4f9ff;
+  text-wrap: balance;
+}
+.rns-theme-root main p {
+  text-wrap: pretty;
+}
+.rns-theme-root main [class*="border-white/"] {
+  border-color: rgba(104, 190, 235, .17);
+}
+.rns-theme-root main .bg-cyan-500,
+.rns-theme-root main .bg-cyan-600 {
+  box-shadow: 0 7px 22px rgba(34, 211, 238, .18);
+}
+.rns-theme-root main .overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, .3) transparent;
+}
+.rns-theme-root nav[aria-label="Navigasi bawah"] button {
+  border: 0;
+  border-radius: .8rem;
+  min-width: 0;
+}
+.rns-theme-root nav[aria-label="Navigasi bawah"] button:active {
+  background: rgba(34, 211, 238, .09);
+}
+.rns-theme-root [role="dialog"] > div {
+  background: linear-gradient(155deg, #14243a, #080f1c 72%);
+  border: 1px solid rgba(91, 204, 244, .24);
+}
+@media (min-width: 768px) {
+  .rns-theme-root main {
+    padding-bottom: 2rem;
+  }
+}
