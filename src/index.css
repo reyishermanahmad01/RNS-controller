@@ -239,3 +239,34 @@ input[type="range"].rns-slider::-moz-range-thumb {
   }
 }
 
+
+
+/* RNS Cyber Automotive login / entry screen */
+.rns-login {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(28, 112, 190, .24), transparent 43%),
+    radial-gradient(ellipse at 90% 90%, rgba(124, 52, 185, .14), transparent 36%),
+    #070b13 !important;
+}
+.rns-login::before,
+.rns-login::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(72vw, 420px);
+  height: 2px;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, rgba(66,232,255,.75), rgba(57,123,255,.4), transparent);
+  filter: drop-shadow(0 0 9px rgba(66,232,255,.45));
+  transform: translateX(-50%);
+}
+.rns-login::before { top: 10%; }
+.rns-login::after { bottom: 10%; opacity: .45; }
+.rns-login > div {
+  background: linear-gradient(145deg, rgba(18,31,49,.96), rgba(7,13,24,.98)) !important;
+  border-color: rgba(83,190,255,.25) !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.52), 0 0 35px rgba(35,153,255,.10), inset 0 1px 0 rgba(255,255,255,.06);
+}
