@@ -126,3 +126,71 @@ input[type="range"].rns-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* RNS CYBER AUTOMOTIVE — unified visual layer */
+.rns-theme-root {
+  --rns-cyan: #42e8ff;
+  --rns-blue: #397bff;
+  --rns-violet: #a855f7;
+  --rns-red: #ff4568;
+  --rns-panel: rgba(13, 21, 35, .88);
+  --rns-panel-deep: rgba(7, 13, 24, .96);
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(26, 105, 180, .22), transparent 42%),
+    radial-gradient(ellipse at 100% 38%, rgba(113, 43, 174, .10), transparent 34%),
+    #070b13;
+  color: #edf7ff;
+}
+.rns-theme-root section {
+  border-color: rgba(91, 195, 255, .17) !important;
+  background: linear-gradient(145deg, rgba(17, 29, 47, .94), rgba(8, 14, 25, .96)) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035);
+  border-radius: 21px !important;
+}
+.rns-theme-root button {
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.rns-theme-root button:not(:disabled):active { transform: scale(.985); }
+.rns-theme-root button[class*="rounded-xl"],
+.rns-theme-root button[class*="rounded-2xl"] {
+  border-color: rgba(90, 190, 255, .17);
+}
+.rns-theme-root button[class*="hover:border-cyan"]:hover {
+  border-color: rgba(66, 232, 255, .72) !important;
+  box-shadow: 0 0 18px rgba(66, 190, 255, .12);
+}
+.rns-theme-root button[class*="bg-cyan-500"] {
+  background: linear-gradient(110deg, #28c9ee, #4a8dff) !important;
+  box-shadow: 0 5px 18px rgba(35, 170, 255, .2);
+}
+.rns-theme-root [class*="bg-[#0B0F17]"],
+.rns-theme-root [class*="bg-[#0b0f17]"] {
+  background: rgba(5, 11, 21, .78) !important;
+  border-color: rgba(88, 177, 235, .13) !important;
+}
+.rns-theme-root input,
+.rns-theme-root select,
+.rns-theme-root textarea {
+  color-scheme: dark;
+  background-color: rgba(5, 12, 23, .92);
+  border-color: rgba(80, 174, 230, .25);
+}
+.rns-theme-root input:focus,
+.rns-theme-root select:focus,
+.rns-theme-root textarea:focus {
+  outline: 1px solid rgba(66, 232, 255, .75);
+  box-shadow: 0 0 0 3px rgba(66, 232, 255, .10);
+}
+.rns-theme-root h1,
+.rns-theme-root h2,
+.rns-theme-root h3 {
+  letter-spacing: -.025em;
+}
+.rns-theme-root [class*="text-cyan-"] { color: #55eaff !important; }
+.rns-theme-root [class*="border-white/"] { border-color: rgba(111, 188, 235, .15) !important; }
+.rns-theme-root [class*="shadow"] { --tw-shadow-color: rgba(0,0,0,.28); }
+@media (max-width: 640px) {
+  .rns-theme-root section { border-radius: 18px !important; }
+  .rns-theme-root button { min-height: 42px; }
+}
