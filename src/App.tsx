@@ -305,21 +305,12 @@ const DEFAULT_STATE: ControllerState = {
       },
       {
         id: 'bt-ble',
-        name: 'Bluetooth BLE / HC-05 / LED Strip',
+        name: 'Bluetooth · RNS',
         family: 'bluetooth',
         protocol: 'ble',
         ipAddress: 'BLE',
         port: 0,
         bleFormat: 'rns-json',
-      },
-      {
-        id: 'car-module',
-        name: 'CAR Module · DRL & Ambient',
-        family: 'car',
-        protocol: 'websocket',
-        ipAddress: '192.168.4.20',
-        port: 81,
-        carZone: 'all',
       },
       {
         id: 'wled-pixel',
