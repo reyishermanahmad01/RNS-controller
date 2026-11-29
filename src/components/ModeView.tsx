@@ -226,7 +226,7 @@ export const ModeView: React.FC<ModeViewProps> = ({
             Daftar {allModes.length} Mode Animasi
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Tersedia kategori Meteor, Running, Strobo, Wave, Chase, Pulse, Scanner, Matrix, Gradient &amp; White Full.
+            AUTO ALL MODE dapat memutar seluruh daftar mode secara bergantian; pemilihan manual tetap tersedia.
           </p>
         </div>
 
@@ -285,12 +285,12 @@ export const ModeView: React.FC<ModeViewProps> = ({
             }`}
           >
             <Repeat className="w-3.5 h-3.5" />
-            <span>{autoLoopModes ? 'Auto Loop ON' : 'Auto Mode++'}</span>
+            <span>{autoLoopModes ? 'AUTO ALL MODE · ON' : 'AUTO ALL MODE'}</span>
           </button>
 
           {autoLoopModes && (
             <div className="flex items-center gap-1 bg-[#0B0F17] p-0.5 rounded-xl border border-white/[0.06]">
-              {[3, 5, 10].map((sec) => (
+              {[2, 3, 5, 10, 15, 30, 60].map((sec) => (
                 <button
                   key={sec}
                   type="button"
@@ -304,6 +304,12 @@ export const ModeView: React.FC<ModeViewProps> = ({
                   {sec}s
                 </button>
               ))}
+            </div>
+          )}
+
+          {autoLoopModes && (
+            <div className="w-full rounded-xl border border-cyan-300/20 bg-cyan-300/[.06] px-3 py-2 text-[11px] text-cyan-100">
+              <span className="font-bold">AUTO aktif:</span> semua mode dalam daftar RNS dan modul yang tersedia diputar bergantian setiap {autoLoopIntervalSec} detik. Pilihan manual tetap bisa digunakan.
             </div>
           )}
 
