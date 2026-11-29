@@ -126,3 +126,136 @@ input[type="range"].rns-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* RNS Cyber Automotive visual system */
+.rns-theme-root {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(0, 155, 255, .13), transparent 42%),
+    radial-gradient(ellipse at 100% 42%, rgba(101, 54, 220, .07), transparent 34%),
+    #05080f;
+  min-height: 100dvh;
+}
+.rns-theme-root section.rounded-2xl,
+.rns-theme-root section.rounded-3xl,
+.rns-theme-root .rounded-2xl.border,
+.rns-theme-root .rounded-3xl.border {
+  background-image: linear-gradient(145deg, rgba(19, 31, 49, .94), rgba(7, 12, 22, .96));
+  border-color: rgba(75, 190, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 32px rgba(0,0,0,.2);
+}
+.rns-theme-root button {
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.rns-theme-root button:focus-visible,
+.rns-theme-root input:focus-visible,
+.rns-theme-root select:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, .8);
+  outline-offset: 2px;
+}
+.rns-theme-root button[class*="bg-cyan-500"],
+.rns-theme-root button[class*="bg-cyan-600"] {
+  background-image: linear-gradient(110deg, #00b8f0, #2563eb);
+  color: #f8fdff;
+  box-shadow: 0 0 18px rgba(0, 174, 255, .2);
+}
+.rns-theme-root button[class*="border-white/"] {
+  border-color: rgba(112, 177, 220, .17);
+}
+.rns-theme-root input:not([type="range"]),
+.rns-theme-root select,
+.rns-theme-root textarea {
+  background-color: rgba(3, 9, 18, .82);
+  border-color: rgba(81, 169, 220, .2);
+}
+.rns-theme-root nav[aria-label="Navigasi bawah"] {
+  border-top: 1px solid rgba(40, 180, 255, .2);
+  box-shadow: 0 -12px 32px rgba(0,0,0,.35);
+  backdrop-filter: blur(22px);
+}
+.rns-home .rns-hero {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(0, 146, 255, .17), transparent 50%),
+    linear-gradient(145deg, #101d31 0%, #080d18 58%, #100d20 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 46px rgba(0,0,0,.32), 0 0 28px rgba(0,155,255,.08);
+}
+.rns-home .rns-hero-grid {
+  opacity: .22;
+  background-image: linear-gradient(rgba(44,177,255,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(44,177,255,.14) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+.rns-home .rns-glass-button {
+  border: 1px solid rgba(75, 200, 255, .28);
+  background: rgba(3, 13, 27, .72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.rns-home .rns-stat {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(112, 185, 232, .14);
+  background: rgba(2, 8, 18, .62);
+}
+.rns-home .rns-stat span {
+  display: block;
+  color: #7f9ab5;
+  font-size: 9px;
+  letter-spacing: .14em;
+  font-weight: 800;
+}
+.rns-home .rns-stat strong {
+  display: block;
+  margin-top: 3px;
+  color: #d9f7ff;
+  font: 700 13px ui-monospace, monospace;
+}
+.rns-home .rns-primary-button {
+  background: linear-gradient(110deg, #00c8f5, #245bff);
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 170, 255, .3);
+}
+.rns-home .rns-feature-card {
+  border: 1px solid rgba(89, 172, 222, .18);
+  background: linear-gradient(145deg, rgba(19,31,49,.96), rgba(7,12,22,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 20px rgba(0,0,0,.18);
+}
+.rns-home .rns-feature-card:hover {
+  border-color: rgba(34,211,238,.58);
+  box-shadow: 0 0 22px rgba(0,170,255,.12);
+  transform: translateY(-1px);
+}
+.rns-home .rns-feature-icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #5de7ff;
+  background: linear-gradient(145deg, rgba(0,176,255,.2), rgba(45,70,150,.16));
+  border: 1px solid rgba(54,194,255,.2);
+}
+.rns-home .rns-utility-panel {
+  border: 1px solid rgba(88,169,218,.16);
+  background: rgba(12,20,33,.88);
+}
+.rns-home .rns-utility-button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 3px;
+  border-radius: 12px;
+  border: 1px solid rgba(90,170,220,.12);
+  background: rgba(3,9,18,.55);
+  color: #b7c8d9;
+  font-size: 9px;
+  font-weight: 700;
+}
+.rns-home .rns-utility-button:hover {
+  border-color: rgba(34,211,238,.45);
+  color: white;
+}
