@@ -61,8 +61,8 @@ const FAMILY_META: Record<
 > = {
   esp8266: { label: 'ESP8266 / ESP32', badge: 'Wi-Fi', icon: Cpu },
   bluetooth: { label: 'Bluetooth BLE / HC-05', badge: 'BT', icon: Bluetooth },
-  dmx: { label: 'DMX512 / Art-Net', badge: 'DMX', icon: SlidersHorizontal },
-  car: { label: 'Modul Mobil (CAR)', badge: 'CAR', icon: Car },
+  dmx: { label: 'Legacy Controller', badge: 'LEGACY', icon: SlidersHorizontal },
+  car: { label: 'Perangkat Mobil', badge: 'DEVICE', icon: Car },
   wled: { label: 'WLED / Pixel HTTP', badge: 'WLED', icon: Globe },
   custom: { label: 'Modul Kustom', badge: 'MOD', icon: Radio },
 };
@@ -70,7 +70,6 @@ const FAMILY_META: Record<
 const PROTOCOL_OPTIONS: { id: ControllerProtocol; label: string }[] = [
   { id: 'websocket', label: 'WebSocket (Wi-Fi WS)' },
   { id: 'ble', label: 'Bluetooth (BLE / Bridge)' },
-  { id: 'artnet-ws', label: 'Art-Net / DMX Bridge' },
   { id: 'http-json', label: 'HTTP JSON (WLED/REST)' },
 ];
 
@@ -78,7 +77,7 @@ const BLE_FORMATS: { id: BlePacketFormat; label: string; desc: string }[] = [
   { id: 'rns-json', label: 'RNS JSON', desc: 'ESP32 / HM-10 / HC-05 / JDY UART' },
   { id: 'elk-bledom', label: 'ELK-BLEDOM', desc: 'LED Strip / LotusLantern BLE' },
   { id: 'triones', label: 'Triones', desc: 'HappyLighting / MagicHome BLE' },
-  { id: 'dmx-ble', label: 'DMX BLE', desc: 'Wireless DMX512 Bluetooth' },
+  { id: 'dmx-ble', label: 'BLE 4-Kabel', desc: 'Format BLE 4-kabel lama (kompatibilitas tergantung modul)' },
 ];
 
 const DMX_CHANNEL_LABELS = [
@@ -197,7 +196,7 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
               </h3>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Kontrol modul Bluetooth (BLE / HC-05 / HM-10), semua seri DMX512, CAR Module, WLED, dan ESP8266/ESP32 dari 1 aplikasi.
+              Kelola perangkat melalui dua jalur koneksi: Wi-Fi (ESP8266/ESP32 atau WLED) dan Bluetooth. Perangkat lampu mobil dikendalikan melalui koneksi yang kompatibel.
             </p>
           </div>
 
@@ -238,7 +237,7 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
                   required
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Contoh: Modul Bluetooth Stoplamp / DMX"
+                  placeholder="Contoh: RNS Stoplamp Belakang"
                   className="w-full h-9 px-2.5 rounded-lg bg-[#111622] border border-white/[0.08] text-xs text-slate-100 focus:outline-none focus:border-cyan-400/60"
                 />
               </div>
@@ -255,9 +254,6 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
                     setNewFamily(fam);
                     if (fam === 'bluetooth') {
                       setNewProtocol('ble');
-                    } else if (fam === 'dmx') {
-                      setNewProtocol('artnet-ws');
-                      setNewPort(6454);
                     } else if (fam === 'wled') {
                       setNewProtocol('http-json');
                       setNewPort(80);
@@ -268,9 +264,7 @@ export const AdminControllerHub: React.FC<AdminControllerHubProps> = ({
                   }}
                   className="w-full h-9 px-2.5 rounded-lg bg-[#111622] border border-white/[0.08] text-xs text-slate-100 focus:outline-none focus:border-cyan-400/60"
                 >
-                  <option value="bluetooth">Bluetooth (BLE / HC-05 / HM-10 / ELK-BLEDOM)</option>
-                  <option value="dmx">DMX512 / Art-Net (Semua Seri DMX)</option>
-                  <option value="car">CAR Module (DRL / Stoplamp / Ambient)</option>
+                  <option value="bluetooth">Bluetooth (BLE / modul kompatibel)</option>
                   <option value="wled">WLED / Pixel JSON Controller</option>
                   <option value="esp8266">ESP8266 / ESP32 Wi-Fi</option>
                   <option value="custom">Modul Lainnya</option>
