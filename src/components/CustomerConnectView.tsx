@@ -348,7 +348,7 @@ export const CustomerConnectView: React.FC<CustomerConnectViewProps> = ({
         </ol>
       </section>
 
-      {{/* KONEKSI WI-FI: protokol dan pengaturan lama dipertahankan */}}
+      {/* KONEKSI WI-FI: protokol dan pengaturan lama dipertahankan */}
       <section className="rounded-2xl bg-[#111622] border border-white/[0.08] p-4 space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
